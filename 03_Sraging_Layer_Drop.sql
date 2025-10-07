@@ -1,0 +1,21 @@
+drop TABLE staging_customers;
+drop TABLE staging_employees;
+drop TABLE staging_privileges;
+drop TABLE staging_employee_privileges;
+drop TABLE staging_inventory_transaction_types;
+drop TABLE staging_shippers;
+drop TABLE staging_orders_tax_status;
+drop TABLE staging_orders_status;
+drop TABLE staging_orders;
+drop TABLE staging_products;
+drop TABLE staging_purchase_order_status;
+drop TABLE staging_suppliers;
+drop TABLE staging_purchase_orders;
+drop TABLE staging_inventory_transactions;
+drop TABLE staging_invoices;
+drop TABLE staging_order_details_status;
+drop TABLE staging_order_details;
+drop TABLE staging_purchase_order_details;
+drop TABLE staging_sales_reports;
+drop TABLE staging_strings;
+
