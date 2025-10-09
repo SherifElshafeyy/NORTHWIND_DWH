@@ -50,6 +50,105 @@ LEFT JOIN staging_privileges p
     ON p.id = ep.privilege_id;
     
     SELECT * FROM staging_employees;
+    
+-- test staging_products
+
+select * from staging_products;
+
+SELECT 
+    count(*)
+FROM (
+    SELECT 
+        s.*,
+        ROW_NUMBER() OVER (
+            PARTITION BY id, id, product_code, product_name 
+            ORDER BY id
+        ) AS rnk
+    FROM staging_products s
+) s
+WHERE s.rnk > 1;
+
+
+
+
+
+SELECT 
+    o.id AS order_id,
+    od.id AS order_detail_id,
+    o.employee_id,
+    od.product_id,
+    o.customer_id,
+    o.shipper_id,
+    o.order_date,
+    TO_DATE(o.shipped_date, 'DD-MM-RR HH24:MI'),
+
+    o.shipped_date,
+    o.paid_date,
+    MODIFIED_DATE,
+
+    -- Handle NULLs and zeros in numeric columns
+    NULLIF(od.quantity, 0) AS quantity,
+    NULLIF(od.unit_price, 0) AS unit_price,
+
+    -- Correct sales amount calculation
+    CASE 
+        WHEN od.quantity IS NULL OR od.unit_price IS NULL OR od.quantity = 0 OR od.unit_price = 0 
+            THEN NULL
+        ELSE od.quantity * od.unit_price
+    END AS sales_amount,
+
+    od.discount,
+
+    -- Net sales amount (subtract discount)
+    CASE 
+        WHEN od.quantity IS NULL OR od.unit_price IS NULL OR od.quantity = 0 OR od.unit_price = 0 
+            THEN NULL
+        ELSE (od.quantity * od.unit_price) - od.discount
+    END AS net_sales_amount,
+
+    -- Discount percentage with divide-by-zero protection
+    (od.discount / NULLIF((od.quantity * od.unit_price), 0)) AS discount_perc,
+
+    o.shipping_fee,
+    o.taxes,
+
+    -- Total order amount
+    CASE 
+        WHEN od.quantity IS NULL OR od.unit_price IS NULL OR od.quantity = 0 OR od.unit_price = 0 
+            THEN NULL
+        ELSE ((od.quantity * od.unit_price) - od.discount + o.shipping_fee + o.taxes)
+    END AS total_order_amount
+
+FROM 
+    staging_orders o
+LEFT JOIN 
+    staging_order_details od
+    ON o.id = od.order_id;
+
+
+
+
+SELECT * FROM DIM_DATE ;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
