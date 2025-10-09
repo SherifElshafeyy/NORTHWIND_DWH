@@ -148,8 +148,10 @@ CREATE TABLE staging_orders (
     notes VARCHAR2(255),
     tax_rate FLOAT,
     tax_status_id NUMBER(19),
-    status_id NUMBER(19)
+    status_id NUMBER(19),
+    modified_date NVARCHAR2(50)
 );
+DROP TABLE staging_orders;
 
 
 -- -----------------------------------------------------
