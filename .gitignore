@@ -1,0 +1,40 @@
+# Informatica Files
+# ETL mappings and workflows (not shared in repository)
+Informatica_Files/
+
+# Power BI Files
+# Dashboard files (large binary files, not suitable for version control)
+*.pbix
+nortwhind_dwh_dashboard.pbix
+
+# Additional common exclusions for data warehouse projects
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup files
+*.bak
+*.backup
