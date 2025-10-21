@@ -58,3 +58,4 @@ drop table fact_orders;
 commit:
 
 select * from fact_orders;
+select * from dim_date;

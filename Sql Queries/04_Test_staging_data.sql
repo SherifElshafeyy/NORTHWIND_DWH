@@ -134,7 +134,48 @@ SELECT * FROM DIM_DATE ;
 
 
 
+SELECT 
+    po.id AS purchase_order_id,
+    pod.id AS purchase_order_detail_id,
+    po.supplier_id,
+    po.created_by,
+    po.approved_by,
+    pod.product_id,
 
+    
+    po.creation_date,
+    po.approved_date,
+    pod.date_received,
+
+    -- measures
+    pod.quantity,
+    pod.unit_cost,
+    po.shipping_fee,
+    po.taxes,
+   
+
+    CASE 
+        WHEN pod.quantity IS NULL OR pod.unit_cost IS NULL OR pod.quantity = 0 OR pod.unit_cost = 0 
+            THEN NULL
+        ELSE pod.quantity * pod.unit_cost
+    END AS gross_amount,
+
+    CASE 
+        WHEN pod.quantity IS NULL OR pod.unit_cost IS NULL OR pod.quantity = 0 OR pod.unit_cost = 0 
+            THEN NULL
+        ELSE (pod.quantity * pod.unit_cost) + po.shipping_fee + po.taxes
+    END AS total_purchase_cost
+
+FROM 
+    STAGING_PURCHASE_ORDERS po
+INNER JOIN 
+    STAGING_PURCHASE_ORDER_DETAILS pod
+    ON po.id = pod.purchase_order_id;
+
+
+select*
+from STAGING_PURCHASE_orders po inner join STAGING_PURCHASE_ORDER_DETAILS pod
+on po.id = pod.purchase_order_id;
 
 
 
