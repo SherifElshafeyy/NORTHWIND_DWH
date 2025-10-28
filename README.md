@@ -17,9 +17,7 @@ The Northwind DWH follows a **3-layer architecture**:
 Northwind_DWH/
 ├── datasets/                    # Source data files (CSV format)
 ├── Sql Queries/                # Database scripts for DWH implementation
-├── Informatica_Files/          # ETL mappings and workflows
 ├── Images/                     # Data models and dashboard screenshots
-├── nortwhind_dwh_dashboard.pbix  # Power BI dashboard file
 └── 104_datetable_source.csv   # Date dimension source data
 ```
 
